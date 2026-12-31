@@ -55,7 +55,7 @@
 }
 
 html[data-work-flow] {
-  --work-duration: 2000ms;
+  --work-duration: 1500ms;
   --work-direction: normal;
 }
 html[data-work-flow="return"] {
