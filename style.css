@@ -146,7 +146,8 @@ body.intro-copy .hero-timeline{opacity:.7;transform:translateX(-50%) scaleX(1)}
 .end-bg::after{content:"";position:absolute;inset:0;background:rgba(38,18,24,calc(.08 + var(--darkness,0) * .35))}
 .contact-card{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% + 25px));text-align:center;opacity:var(--contact-opacity,0);transition:opacity .08s linear;z-index:3}
 .contact-card .section-label{opacity:.6;margin-bottom:22px}
-.contact-email{font-family:"Bodoni MT",Didot,Georgia,serif;font-size:clamp(28px,4vw,58px);letter-spacing:-.025em;border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:5px}
+.end-word,.ing-word,.end-credit{pointer-events:none;user-select:none}
+.contact-email{display:inline-block;cursor:pointer;-webkit-user-select:text;user-select:text;font-family:"Bodoni MT",Didot,Georgia,serif;font-size:clamp(28px,4vw,58px);letter-spacing:-.025em;border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:5px}
 .black-curtain{position:absolute; inset:0; background:#060606; opacity:var(--curtain,0); z-index:4; pointer-events:none;}
 .end-word,.ing-word{position:absolute;left:50%;top:50%;z-index:5;font-family:"Bodoni MT",Didot,"Times New Roman",serif;font-size:clamp(74px,14vw,210px);font-weight:400;letter-spacing:-.04em;line-height:.8;transform:translate(-50%,calc(-50% + var(--end-y,0px)));opacity:var(--end-opacity,0)}
 .ing-word{font-style:italic;font-size:clamp(70px,12vw,180px);opacity:var(--ing-opacity,0);transform:translate(-50%,calc(-50% + var(--ing-y,32px)))}

@@ -133,6 +133,7 @@ function updateWorks() {
 // END 애니메이션
 const ending = $('.ending');
 const endingSticky = $('#endingSticky');
+const contactCard = $('.contact-card');
 
 function updateEnding() {
   const r = ending.getBoundingClientRect();
@@ -145,6 +146,8 @@ function updateEnding() {
     p < .48 ? 1 :
     p < .59 ? 1 - (p - .48) / .11 :
     0;
+
+  contactCard.inert = contact === 0;
 
   const blur = clamp(p / .45, 0, 1);
   const curtain = clamp((p - .44) / .25, 0, 1);
