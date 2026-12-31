@@ -129,7 +129,7 @@ window.portfolioTransition = (() => {
     const { rect, url, start } = shot;
     const { layer, image, shade, cover } = stage(url, rect.width, rect.height);
     layer.classList.add('is-opening');
-    const options = { duration: 380, easing: 'cubic-bezier(.38,0,.13,1)', fill: 'both' };
+    const options = { duration: 500, easing: 'cubic-bezier(.38,0,.13,1)', fill: 'both' };
     shade.animate([{ opacity: 0 }, { opacity: 1 }], options);
     const zoom = image.animate([{ transform: start }, { transform: cover }], options);
     event.preventDefault();
@@ -167,11 +167,12 @@ window.portfolioTransition = (() => {
     const reveal = () => {
       if (active !== layer || started) return;
       started = true;
-      // Keep moving during the dissolve even on older browsers.
-      layer.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.09)' }],
-        { duration: 440, easing: 'ease-out', fill: 'both' });
+      // Count page loading time toward the one-second hold.
+      const delay = Math.max(0, 1000 - (Date.now() - data.time));
+      layer.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }],
+        { duration: 500, delay, easing: 'ease-out', fill: 'both' });
       layer.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 440, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both'
+        duration: 500, delay, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both'
       }).finished.then(() => { if (active === layer) clear(); });
     };
     // Wait for the first layout, not the full video or the rest of the page.

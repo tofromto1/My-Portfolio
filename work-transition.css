@@ -55,7 +55,7 @@
 }
 
 html[data-work-flow] {
-  --work-duration: 800ms;
+  --work-duration: 2000ms;
   --work-direction: normal;
 }
 html[data-work-flow="return"] {
@@ -106,4 +106,20 @@ html[data-work-flow="return"]::view-transition-old(root) {
 @keyframes work-backdrop {
   0%, 37.5% { opacity: 0; }
   57%, 100% { opacity: 1; }
+}
+
+/* Entrance only: 500 ms zoom, 1000 ms hold, 500 ms dissolve. */
+html[data-work-flow="enter"]::view-transition-group(work-cover) {
+  animation-name: work-enter;
+}
+html[data-work-flow="enter"]::view-transition-old(work-cover) {
+  animation-name: work-enter-fade;
+}
+@keyframes work-enter {
+  25%, 75% { transform: translate(0,0); width: 100vw; height: 100vh; }
+  100% { transform: translate(-2vw,-2vh); width: 104vw; height: 104vh; }
+}
+@keyframes work-enter-fade {
+  0%, 75% { opacity: 1; }
+  100% { opacity: 0; }
 }

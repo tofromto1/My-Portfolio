@@ -40,7 +40,7 @@ h4{font-size:19px;font-weight:600;letter-spacing:-.04em;margin-bottom:15px}
 .swatches div:nth-child(1){background:#ccdcea}.swatches div:nth-child(2){background:#e3d8ec}.swatches div:nth-child(3){background:#eedde3}
 .swatches:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#ccdcea 10%,#e3d8ec 54%,#eedde3 94%);mix-blend-mode:darken;opacity:0;transition:opacity 1.4s}
 .swatches.in:after{opacity:.9}
-.palette p{margin-top:34px}
+.palette p{margin-top:34px;max-width:none;text-wrap:pretty}
 .pack-grid{display:grid;grid-template-columns:1.85fr 1fr;gap:12px;margin-top:6vw}
 .pack-grid button{position:relative;grid-row:span 2;cursor:zoom-in}
 .pack-grid button img{position:absolute;inset:0;height:100%;object-fit:cover}
@@ -48,9 +48,7 @@ h4{font-size:19px;font-weight:600;letter-spacing:-.04em;margin-bottom:15px}
 .spec{display:block;margin-top:20px}
 .duo{display:grid;grid-template-columns:1fr 1fr}
 .preview{gap:2vw;margin-top:6vw}
-.preview figure>div{aspect-ratio: .61;overflow:hidden;background:#f5f7f7}
-.preview figure:nth-child(2) img{transform:translateY(-16%)}
-.preview figure:nth-child(3) img{transform:translateY(-18%)}
+.preview figure>div{aspect-ratio:860/1410;overflow:hidden;background:#f5f7f7}
 .view{margin:34px 0 16px;padding:16px 22px;border-radius:32px;background:var(--ink);font-size:14px;color:#fff}
 .view span{margin-left:36px}
 .view:hover{background:#49545a}
@@ -61,7 +59,15 @@ h4{font-size:19px;font-weight:600;letter-spacing:-.04em;margin-bottom:15px}
 .project-skip strong{font:400 clamp(28px,3vw,50px)/1 var(--serif);color:#727277;transition:color .3s}
 .project-skip:hover strong,.project-skip:focus-visible strong{color:white}
 dialog{padding:0;border:none;max-width:94vw;width:860px;max-height:92dvh;background:white;color:var(--ink);overscroll-behavior:contain}
-dialog.wide{width:1280px}
+/* A single package drawing fits inside the viewport. The full product page keeps its scrolling viewer. */
+dialog.wide{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;background:transparent;overflow:hidden}
+dialog.wide .bar{position:absolute;inset:0 0 auto;justify-content:flex-end;background:transparent;padding:12px;pointer-events:none}
+dialog.wide h2{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+dialog.wide button{pointer-events:auto;width:44px;height:44px;min-height:0;border:1px solid #ffffff40;background:#101115ba;font-size:0}
+dialog.wide button::before{content:"×";font:24px/1 Arial,sans-serif}
+dialog.wide .viewer{height:100%;display:grid;place-items:center;pointer-events:none}
+dialog.wide img{width:auto;height:auto;max-width:94vw;max-height:calc(100dvh - 136px);pointer-events:auto}
+@media(min-width:900px) and (min-aspect-ratio: 3/2){dialog.wide img{max-width:calc(100vw - 136px);max-height:92dvh}}
 dialog::backdrop{background:#101115db}
 body:has(dialog[open]){overflow:hidden}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:1;background:#161819;color:white;padding:0 20px}
