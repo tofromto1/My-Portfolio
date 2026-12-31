@@ -481,15 +481,18 @@ requestAnimationFrame(onScroll);
 
 
 // Real links preserve keyboard activation and opening a project in a new tab.
-function rememberWorks() {
-  const position = { offset: -works.getBoundingClientRect().top, width: innerWidth };
+function rememberWorks(project) {
+  const position = { project, offset: -works.getBoundingClientRect().top, width: innerWidth };
   history.replaceState({ ...history.state, worksPosition: position }, '');
   sessionStorage.setItem('portfolioWorksPosition', JSON.stringify(position));
 }
 
 track.addEventListener('click', event => {
-  if (event.target.closest('a.work-card') && !event.ctrlKey && !event.metaKey &&
-      !event.shiftKey && !event.altKey) rememberWorks();
+  const card = event.target.closest('a.work-card');
+  if (!card || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+      event.defaultPrevented || event.button !== 0) return;
+  rememberWorks(card.pathname);
+  window.portfolioTransition?.open(event, card);
 });
 
 function restoreWorks(position) {
@@ -510,7 +513,7 @@ if (returnToWorks || savedPosition) {
   }
   const adjust = () => {
     restoreWorks(savedPosition);
-    if (returnToWorks) rememberWorks();
+    if (returnToWorks) rememberWorks(savedPosition?.project);
   };
   const profileResize = new ResizeObserver(adjust);
   profileResize.observe($('#about'));
@@ -520,8 +523,18 @@ if (returnToWorks || savedPosition) {
 }
 document.documentElement.classList.remove('jump-to-works');
 
+function revealWorks(position) {
+  if (!position?.project) return;
+  const card = workCards().find(link => link.pathname === position.project);
+  if (card) window.portfolioTransition?.returnTo(card);
+}
+
+if (savedPosition) revealWorks(savedPosition);
+
 window.addEventListener('pageshow', event => {
-  if (event.persisted && history.state?.worksPosition) restoreWorks(history.state.worksPosition);
+  if (!event.persisted || !history.state?.worksPosition) return;
+  restoreWorks(history.state.worksPosition);
+  revealWorks(history.state.worksPosition);
 });
 
 // Static links remain usable if the CMS request fails.

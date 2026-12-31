@@ -1,0 +1,41 @@
+/* A single image plane for Works, the incoming cover, and the return trip. */
+.work-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+.work-transition__shade, .work-transition__image {
+  position: absolute;
+  inset: 0;
+  background: #111012;
+}
+.work-transition__image {
+  inset: auto;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.work-transition__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(10,9,10,.38), transparent 60%);
+  opacity: 0;
+}
+.work-transition.is-opening .work-transition__image::after {
+  animation: lift-gradient 230ms ease-out;
+}
+@keyframes lift-gradient {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.work-transition.is-opening { pointer-events: auto; cursor: progress; }
+@media (prefers-reduced-motion: reduce) {
+  .work-transition { display: none; }
+}
