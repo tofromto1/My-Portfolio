@@ -145,171 +145,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* ========================================
-     5. 포트폴리오 공통 이동 UI
-     ↑ 맨 위
-     ↓ 맨 아래 Footer
-     ======================================== */
-
-  const scrollUpBtn =
-    document.querySelector('[data-scroll="top"]');
-
-  const scrollDownBtn =
-    document.querySelector('[data-scroll="bottom"]');
-
-  const pageEnd =
-    document.querySelector("#page-end");
-
-  const backToTop =
-    document.querySelector(".project-footer__top");
-
-
-  /* 실제 이동 함수 */
-  const scrollToTarget = (target) => {
-
-    /* ScrollSmoother가 작동 중일 때 */
-    if (smoother) {
-
-      smoother.scrollTo(
-        target,
-        true,
-        "top top"
-      );
-
-    }
-
-    /* 모션 최소화 등으로 ScrollSmoother가 없을 때 */
-    else if (target === "#top") {
-
-      window.scrollTo({
-        top: 0,
-        behavior: reduceMotion
-          ? "auto"
-          : "smooth",
-      });
-
-    }
-
-    else {
-
-      document
-        .querySelector(target)
-        ?.scrollIntoView({
-          behavior: reduceMotion
-            ? "auto"
-            : "smooth",
-          block: "start",
-        });
-
-    }
-  };
-
-
-  /* ↑ 클릭 → 맨 위 */
-  scrollUpBtn?.addEventListener(
-    "click",
-    () => {
-      scrollToTarget("#top");
-    }
-  );
-
-
-  /* ↓ 클릭 → 진짜 맨 아래 Footer */
-  scrollDownBtn?.addEventListener(
-    "click",
-    () => {
-      scrollToTarget("#page-end");
-    }
-  );
-
-
-  /* Footer의 BACK TO TOP */
-  backToTop?.addEventListener(
-    "click",
-    (event) => {
-
-      event.preventDefault();
-
-      scrollToTarget("#top");
-
-    }
-  );
-
-
-  /* ========================================
-     화살표 표시 / 숨김
-     ======================================== */
-
-  const updateScrollControls = () => {
-
-    if (
-      !scrollUpBtn ||
-      !scrollDownBtn ||
-      !pageEnd
-    ) return;
-
-
-    /* 페이지 맨 위인지 확인 */
-    const atTop =
-      window.scrollY <= 10;
-
-
-    /* Footer 위치 확인 */
-    const endTop =
-      pageEnd.getBoundingClientRect().top;
-
-
-    /* Footer에 도착했는지 확인 */
-    const atFooter =
-      endTop <= window.innerHeight * 0.55;
-
-
-    /*
-      맨 위:
-      ↑ 숨김
-      ↓ 표시
-
-      중간:
-      ↑ 표시
-      ↓ 표시
-
-      Footer:
-      ↑ 숨김
-      ↓ 숨김
-    */
-
-    scrollUpBtn.classList.toggle(
-      "is-hidden",
-      atTop || atFooter
-    );
-
-    scrollDownBtn.classList.toggle(
-      "is-hidden",
-      atFooter
-    );
-
-  };
-
-
-  window.addEventListener(
-    "scroll",
-    updateScrollControls,
-    { passive: true }
-  );
-
-
-  /* 처음 페이지 열었을 때도 상태 체크 */
-  updateScrollControls();
-
-
-  /* ========================================
      이미지 로드 후 위치 재계산
      ======================================== */
 
   window.addEventListener("load", () => {
 
     ScrollTrigger.refresh();
-
-    updateScrollControls();
 
   });
 
@@ -323,8 +164,6 @@ document.addEventListener("DOMContentLoaded", () => {
     signatureSwiper.update();
 
     ScrollTrigger.refresh();
-
-    updateScrollControls();
 
   });
 

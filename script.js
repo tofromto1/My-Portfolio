@@ -218,7 +218,6 @@ function updateHeader() {
 // ↑ ↓ QUICK NAVIGATION
 // --------------------------------------------------
 
-const hero = $('.hero');
 
 const scrollNav = $('#scrollNav');
 
@@ -329,11 +328,7 @@ function updateScrollNav() {
   ) return;
 
 
-  // 첫 화면에 HERO가 남아 있으면 ↑ 숨기기
-  const inHero =
-    hero.getBoundingClientRect().bottom > 1;
-
-
+  const atTop = scrollY <= 2;
   const inWorks =
     isInWorks();
 
@@ -348,8 +343,10 @@ function updateScrollNav() {
   // 필요 없는 버튼만 사라짐.
   scrollUpBtn.classList.toggle(
     'is-hidden',
-    inHero
+    atTop
   );
+  scrollUpBtn.disabled = atTop;
+  scrollDownBtn.disabled = atBottom;
 
   scrollDownBtn.classList.toggle(
     'is-hidden',

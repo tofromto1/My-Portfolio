@@ -6,19 +6,20 @@
   <meta name="description" content="민생회복 소비쿠폰 2차 정보를 읽기 쉽게 구조화한 카드뉴스 디자인 프로젝트입니다." />
   <title>Card News Design | Portfolio</title>
   <link rel="stylesheet" href="cardnews.css" />
+  <link rel="stylesheet" href="../project-navigation.css?v=15" />
 </head>
 <body>
   <div id="top" aria-hidden="true"></div>
 
   <header class="hero" aria-labelledby="project-title">
     <nav class="project-nav" aria-label="프로젝트 메뉴">
-      <a class="project-nav__mark" href="#top" aria-label="프로젝트 맨 위로 이동"><span></span></a>
+      <a class="works-return" href="../index.html" onclick="sessionStorage.setItem('portfolioTarget', 'works')"><span aria-hidden="true">←</span> BACK TO WORKS</a>
       <div class="project-nav__links">
         <a href="#system">SYSTEM</a>
         <a href="#gallery">GALLERY</a>
         <a href="#final">FINAL</a>
       </div>
-      <a class="project-nav__works" href="../index.html" onclick="sessionStorage.setItem('portfolioTarget', 'works')">BACK TO WORKS ↗</a>
+
     </nav>
 
     <div class="hero__copy reveal">
@@ -183,8 +184,6 @@
             <strong>명함</strong>
           </a>
 
-          <a class="closing__top" href="#top">BACK TO TOP ↑</a>
-
           <a class="closing__project closing__project--next"
             href="../milli/index.html">
             <span>NEXT PROJECT →</span>
@@ -195,11 +194,12 @@
     </footer>
   </main>
 
-  <div class="scroll-controls" aria-label="페이지 빠른 이동">
-    <button type="button" data-scroll="top" aria-label="페이지 맨 위로 이동">↑</button>
-    <button type="button" data-scroll="bottom" aria-label="페이지 맨 아래로 이동">↓</button>
+  <div class="project-pager" role="group" aria-label="페이지 빠른 이동">
+    <button type="button" aria-label="페이지 맨 위로 이동" disabled>↑</button>
+    <button type="button" aria-label="페이지 맨 아래로 이동">↓</button>
   </div>
 
-  <script src="cardnews.js"></script>
+  <script src="cardnews.js?v=15"></script>
+  <script src="../project-navigation.js?v=15"></script>
 </body>
 </html>

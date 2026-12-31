@@ -46,41 +46,6 @@ if ('scrollRestoration' in history) {
     revealItems.forEach((el) => observer.observe(el));
   }
 
-  // 위 / 아래 빠른 이동
-  // 맨 위에서는 ↑만 숨김. Hero 내부의 별도 ↓ 버튼은 사용하지 않음.
-  const upButton = document.querySelector('[data-scroll="top"]');
-  const downButton = document.querySelector('[data-scroll="bottom"]');
-
-  const setControlVisibility = (button, shouldHide) => {
-    if (!button) return;
-    button.classList.toggle('is-hidden', shouldHide);
-    button.setAttribute('aria-hidden', shouldHide ? 'true' : 'false');
-    button.tabIndex = shouldHide ? -1 : 0;
-  };
-
-  const updateScrollControls = () => {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const viewportBottom = scrollTop + window.innerHeight;
-    const pageHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-    const edge = 12;
-
-    setControlVisibility(upButton, scrollTop <= edge);
-    setControlVisibility(downButton, viewportBottom >= pageHeight - edge);
-  };
-
-  document.querySelectorAll('[data-scroll]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const target = button.dataset.scroll === 'top'
-        ? document.querySelector('#top')
-        : document.querySelector('#page-end');
-      target?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    });
-  });
-
-  window.addEventListener('scroll', updateScrollControls, { passive: true });
-  window.addEventListener('resize', updateScrollControls);
-  updateScrollControls();
-
   // Gallery viewer
   const galleryItems = [
     { src: 'assets/card-1.png', alt: '카드뉴스 1번 표지' },

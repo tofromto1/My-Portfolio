@@ -6,12 +6,11 @@
   <meta name="description" content="밀리의 서재 모션그래픽 프로젝트 상세 페이지" />
   <title>밀리의 서재 — Motion / Video</title>
   <link rel="stylesheet" href="milli.css" />
+  <link rel="stylesheet" href="../project-navigation.css?v=15" />
 </head>
 <body>
   <header class="project-header">
-    <a class="brand-mark"
-      href="#top"
-      aria-label="밀리의 서재 맨 위로 올라가기">○</a>
+    <a class="works-return" href="../index.html" onclick="sessionStorage.setItem('portfolioTarget', 'works')"><span aria-hidden="true">←</span> BACK TO WORKS</a>
     <nav class="project-nav" aria-label="상세 페이지 내비게이션">
       <a href="#overview">Overview</a>
       <a href="#concept">Concept</a>
@@ -19,9 +18,7 @@
       <a href="#process">Process</a>
       <a href="#final-cut">Final Cut</a>
     </nav>
-    <a class="back-link" href="../index.html"
-      onclick="sessionStorage.setItem('portfolioTarget', 'works')">
-      Back to Works ↗</a>
+
   </header>
 
   <main>
@@ -307,8 +304,6 @@
       <span>← PREV PROJECT</span>
       <strong>카드뉴스</strong>
     </a>
-    
-    <a href="#top" class="back-to-top">BACK TO TOP ↑</a>
 
     <a href="../yeobackrok/index.html" class="project-skip project-skip-next">
       <span>NEXT PROJECT →</span>
@@ -321,14 +316,11 @@
     <img data-lightbox-image src="" alt="확대된 프로젝트 장면" />
   </div>
 
-  <div class="scroll-nav">
-    <button class="scroll-arrow scroll-up" aria-label="맨 위로 이동">
-      ↑
-    </button>
-    <button class="scroll-arrow scroll-down" aria-label="맨 아래로 이동">
-      ↓
-    </button>
+  <div class="project-pager" role="group" aria-label="페이지 빠른 이동">
+    <button type="button" aria-label="페이지 맨 위로 이동" disabled>↑</button>
+    <button type="button" aria-label="페이지 맨 아래로 이동">↓</button>
   </div>
-  <script src="milli.js"></script>
+  <script src="milli.js?v=15"></script>
+  <script src="../project-navigation.js?v=15"></script>
 </body>
 </html>

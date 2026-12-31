@@ -12,14 +12,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="../project-navigation.css?v=15" />
 </head>
 <body>
   <div id="top"></div>
 
-  <a class="back-to-works"
-     href="../index.html"
-     onclick="sessionStorage.setItem('portfolioTarget', 'works')"
-     aria-label="포트폴리오 Works로 돌아가기">BACK TO WORKS ↗</a>
+  <a class="works-return" href="../index.html" onclick="sessionStorage.setItem('portfolioTarget', 'works')"><span aria-hidden="true">←</span> BACK TO WORKS</a>
   <!-- 포트폴리오 사이트의 공통 상단 인터페이스/내비게이션은 의도적으로 제외 -->
   <div id="smooth-wrapper">
     <main id="smooth-content">
@@ -283,8 +281,6 @@
             <strong>밀리의 서재</strong>
           </a>
 
-          <a class="project-footer__top" href="#top">BACK TO TOP ↑</a>
-
           <a class="project-footer__project project-footer__project--next"
             href="../leaflet/index.html">
             <span>NEXT PROJECT →</span>
@@ -296,9 +292,9 @@
     </main>
   </div>
 
-  <div class="scroll-controls" aria-label="페이지 이동 버튼">
-    <button type="button" data-scroll="top" aria-label="페이지 맨 위로 이동">↑</button>
-    <button type="button" data-scroll="bottom" aria-label="페이지 맨 아래로 이동">↓</button>
+  <div class="project-pager" role="group" aria-label="페이지 빠른 이동">
+    <button type="button" aria-label="페이지 맨 위로 이동" disabled>↑</button>
+    <button type="button" aria-label="페이지 맨 아래로 이동">↓</button>
   </div>
 
   <!-- Swiper.js -->
@@ -307,6 +303,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollSmoother.min.js"></script>
-  <script src="./script.js"></script>
+  <script src="./script.js?v=15"></script>
+  <script src="../project-navigation.js?v=15"></script>
 </body>
 </html>
