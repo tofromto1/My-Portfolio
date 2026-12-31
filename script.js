@@ -503,8 +503,23 @@ function restoreWorks(position) {
 }
 
 if (returnToWorks || savedPosition) {
+  // Layout above Works can settle after the first paint. Never pull a visitor
+  // back if they have already started navigating or scrolling.
   restoreWorks(savedPosition);
-  if (returnToWorks) rememberWorks();
+  const cancel = new AbortController();
+  const options = { once: true, passive: true, signal: cancel.signal };
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+    window.addEventListener(type, () => cancel.abort(), options);
+  }
+  const adjust = () => {
+    restoreWorks(savedPosition);
+    if (returnToWorks) rememberWorks();
+  };
+  const profileResize = new ResizeObserver(adjust);
+  profileResize.observe($('#about'));
+  cancel.signal.addEventListener('abort', () => profileResize.disconnect());
+  window.addEventListener('load', adjust, options);
+  window.addEventListener('pagehide', () => cancel.abort(), { once: true });
 }
 document.documentElement.classList.remove('jump-to-works');
 
