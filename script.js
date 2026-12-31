@@ -584,7 +584,7 @@ function renderWorkCard(work, index) {
 
 async function loadCmsWorks() {
   try {
-    const response = await fetch('./data/works.json?v=works-direct-1', { cache: 'no-cache' });
+    const response = await fetch('./data/works.json?v=mudita-1', { cache: 'no-cache' });
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const list = await response.json();
     if (!Array.isArray(list)) throw new Error('Invalid WORKS index');

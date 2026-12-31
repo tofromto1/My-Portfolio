@@ -1,5 +1,35 @@
 [
   {
+    "id": "mudita",
+    "title": "무디타",
+    "category": "BRANDING / PACKAGE",
+    "description": "민감한 수부지 피부를 위한 가상 스킨케어 브랜드의 로고와 패키지, 제품 상세페이지를 디자인했습니다.",
+    "image": "/My-Portfolio/mudita/assets/product.webp",
+    "detail_url": "mudita/index.html",
+    "kind": "IMAGE",
+    "video": "",
+    "year": "2026",
+    "tags": [],
+    "published": true,
+    "featured": true,
+    "order": 1
+  },
+  {
+    "id": "yeobackrok",
+    "title": "여백록",
+    "category": "BRANDING / WEB",
+    "description": "일상 속 여유와 쉼이라는 콘셉트를 바탕으로 브랜드 아이덴티티를 설계하고, 로고와 웹사이트 디자인에 반영했습니다.",
+    "image": "/My-Portfolio/assets/여백록.jpg",
+    "detail_url": "yeobackrok/index.html",
+    "kind": "WEB",
+    "video": "",
+    "year": "",
+    "tags": [],
+    "published": true,
+    "featured": true,
+    "order": 2
+  },
+  {
     "id": "leaflet",
     "title": "리플렛",
     "category": "EDITORIAL / PRINT",
@@ -12,7 +42,7 @@
     "tags": [],
     "published": true,
     "featured": true,
-    "order": 1
+    "order": 3
   },
   {
     "id": "business-card",
@@ -27,7 +57,7 @@
     "tags": [],
     "published": true,
     "featured": true,
-    "order": 2
+    "order": 4
   },
   {
     "id": "cardnews",
@@ -42,7 +72,7 @@
     "tags": [],
     "published": true,
     "featured": true,
-    "order": 3
+    "order": 5
   },
   {
     "id": "milli",
@@ -57,7 +87,7 @@
     "tags": [],
     "published": true,
     "featured": true,
-    "order": 4
+    "order": 6
   },
   {
     "id": "rolljogak",
@@ -72,21 +102,6 @@
     "tags": [],
     "published": true,
     "featured": false,
-    "order": 5
-  },
-  {
-    "id": "yeobackrok",
-    "title": "기업 브랜딩",
-    "category": "BRAND FILM",
-    "description": "일상 속 여유와 쉼이라는 콘셉트를 바탕으로 브랜드 아이덴티티를 설계하고, 로고와 웹사이트 디자인에 반영했습니다.",
-    "image": "/My-Portfolio/assets/여백록.jpg",
-    "detail_url": "yeobackrok/index.html",
-    "kind": "WEB",
-    "video": "",
-    "year": "",
-    "tags": [],
-    "published": true,
-    "featured": true,
-    "order": 6
+    "order": 7
   }
 ]
