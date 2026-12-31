@@ -3,6 +3,68 @@ window.portfolioTransition = (() => {
   const key = 'portfolio:opening';
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const canAnimate = () => !motion.matches && typeof Element.prototype.animate === 'function';
+  const detail = document.currentScript.hasAttribute('data-detail');
+  const native = 'onpageswap' in window && 'onpagereveal' in window &&
+    'CSSViewTransitionRule' in window;
+  let selected;
+  let returning;
+  let done;
+
+  // Capture just the image, leaving the number and play icon in the list.
+  function capture(transition, card) {
+    const art = card?.querySelector('.work-art');
+    const r = art?.getBoundingClientRect();
+    if (!r?.width || !r.height || r.bottom <= 0 || r.top >= innerHeight ||
+        r.right <= 0 || r.left >= innerWidth) return false;
+    const image = document.createElement('div');
+    image.className = 'work-shot';
+    image.setAttribute('aria-hidden', 'true');
+    Object.assign(image.style, {
+      left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px',
+      backgroundImage: getComputedStyle(art).backgroundImage
+    });
+    document.body.append(image);
+    transition.finished.finally(() => image.remove());
+    return true;
+  }
+
+  if (native) {
+    addEventListener('pageswap', event => {
+      const vt = event.viewTransition;
+      if (!vt) return;
+      if (motion.matches) return vt.skipTransition();
+      if (detail) return;
+      const path = event.activation?.entry?.url;
+      const card = path ? [...document.querySelectorAll('a.work-card')].find(
+        a => a.pathname === new URL(path).pathname) : selected;
+      if (!capture(vt, card)) vt.skipTransition();
+    });
+
+    addEventListener('pagereveal', event => {
+      const vt = event.viewTransition;
+      if (!vt) return;
+      const root = document.documentElement;
+      if (motion.matches) return vt.skipTransition();
+      if (detail) {
+        // Previous/next links between two details have no thumbnail.
+        const from = window.navigation?.activation?.from?.url || document.referrer;
+        if (!from || new URL('.', from).href !== new URL('../', location.href).href)
+          return vt.skipTransition();
+      } else {
+        if (!capture(vt, returning || selected)) return vt.skipTransition();
+      }
+      root.dataset.workFlow = detail ? 'enter' : 'return';
+      done = vt.finished;
+      done.finally(() => {
+        if (done === vt.finished) {
+          delete root.dataset.workFlow;
+          done = null;
+        }
+      });
+    });
+  }
+
+
   let active;
 
   function clear() {
@@ -53,6 +115,11 @@ window.portfolioTransition = (() => {
   function open(event, card) {
     if (event.defaultPrevented || event.button !== 0 || card.target || card.hasAttribute('download') ||
         card.origin !== location.origin || card.pathname === location.pathname) return;
+    if (native) {
+      returning = null;
+      selected = card;
+      return; // Do not delay or issue a second navigation.
+    }
     if (active?.classList.contains('is-opening')) {
       event.preventDefault();
       return;
@@ -62,7 +129,7 @@ window.portfolioTransition = (() => {
     const { rect, url, start } = shot;
     const { layer, image, shade, cover } = stage(url, rect.width, rect.height);
     layer.classList.add('is-opening');
-    const options = { duration: 510, easing: 'cubic-bezier(.38,0,.13,1)', fill: 'both' };
+    const options = { duration: 380, easing: 'cubic-bezier(.38,0,.13,1)', fill: 'both' };
     shade.animate([{ opacity: 0 }, { opacity: 1 }], options);
     const zoom = image.animate([{ transform: start }, { transform: cover }], options);
     event.preventDefault();
@@ -100,8 +167,11 @@ window.portfolioTransition = (() => {
     const reveal = () => {
       if (active !== layer || started) return;
       started = true;
+      // Keep moving during the dissolve even on older browsers.
+      layer.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.09)' }],
+        { duration: 440, easing: 'ease-out', fill: 'both' });
       layer.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 390, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both'
+        duration: 440, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both'
       }).finished.then(() => { if (active === layer) clear(); });
     };
     // Wait for the first layout, not the full video or the rest of the page.
@@ -118,6 +188,10 @@ window.portfolioTransition = (() => {
   }
 
   function returnTo(card) {
+    if (native) {
+      returning = card;
+      return;
+    }
     const shot = thumbnail(card);
     if (!shot) return;
     const { rect, url, start } = shot;
@@ -130,6 +204,17 @@ window.portfolioTransition = (() => {
     }).finished.then(() => { if (active === layer) clear(); });
   }
 
-  if (document.currentScript.hasAttribute('data-detail')) arrive();
-  return { open, returnTo };
+  if (detail && !native) {
+    // In the fallback, install the cover as soon as the body starts.
+    if (document.body) arrive();
+    else {
+      const observer = new MutationObserver(() => {
+        if (!document.body) return;
+        observer.disconnect();
+        arrive();
+      });
+      observer.observe(document.documentElement, { childList: true });
+    }
+  }
+  return { open, returnTo, get pending() { return done; } };
 })();

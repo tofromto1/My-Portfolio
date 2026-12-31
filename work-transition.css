@@ -39,3 +39,71 @@
 @media (prefers-reduced-motion: reduce) {
   .work-transition { display: none; }
 }
+
+/* The two documents participate in a single browser-managed transition. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.work-shot {
+  position: fixed;
+  z-index: 2147483000;
+  pointer-events: none;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  view-transition-name: work-cover;
+}
+
+html[data-work-flow] {
+  --work-duration: 800ms;
+  --work-direction: normal;
+}
+html[data-work-flow="return"] {
+  --work-duration: 610ms;
+  --work-direction: reverse;
+}
+html[data-work-flow]::view-transition-group(root),
+html[data-work-flow]::view-transition-group(work-cover) {
+  animation-duration: var(--work-duration);
+  animation-fill-mode: both;
+}
+html[data-work-flow]::view-transition-group(work-cover) {
+  z-index: 2;
+  animation-name: work-push;
+  animation-direction: var(--work-direction);
+  animation-timing-function: cubic-bezier(.32,0,.16,1);
+}
+html[data-work-flow]::view-transition-old(work-cover),
+html[data-work-flow]::view-transition-new(work-cover) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: normal;
+  animation: work-dissolve var(--work-duration) ease-in-out var(--work-direction) both;
+}
+/* Keep the lower image opaque. Fading both over black would darken the midpoint. */
+html[data-work-flow]::view-transition-old(root),
+html[data-work-flow]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+html[data-work-flow="enter"]::view-transition-new(root) {
+  animation: work-backdrop var(--work-duration) ease-in-out both;
+}
+html[data-work-flow="return"]::view-transition-old(root) {
+  z-index: 1;
+  animation: work-backdrop var(--work-duration) ease-in-out reverse both;
+}
+@keyframes work-push {
+  /* The browser supplies the measured thumbnail rectangle at 0%. */
+  100% { transform: translate(-6vw,-6vh); width: 112vw; height: 112vh; }
+}
+@keyframes work-dissolve {
+  0%, 37.5% { opacity: 1; }
+  88%, 100% { opacity: 0; }
+}
+@keyframes work-backdrop {
+  0%, 37.5% { opacity: 0; }
+  57%, 100% { opacity: 1; }
+}

@@ -591,6 +591,9 @@ async function loadCmsWorks() {
     const visible = list
       .filter(work => work.published === true && work.featured === true && work.detail_url)
       .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'ko'));
+    // Keep the target thumbnail alive until its return animation finishes.
+    const pending = window.portfolioTransition?.pending;
+    if (pending) await pending;
     track.replaceChildren(...visible.map(renderWorkCard));
     configureWorks();
     requestAnimationFrame(onScroll);
