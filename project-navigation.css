@@ -92,3 +92,25 @@ body > .works-return {
 @media (prefers-reduced-motion: reduce) {
   .works-return span, .project-pager button { transition: none; }
 }
+
+/* Align both project links, reserving a clear lane for the fixed pager. */
+@media (min-width: 701px) {
+  .project-footer__projects, .closing__projects, .project-footer__grid {
+    box-sizing: border-box;
+    padding-inline: max(0px, calc(50% - 50vw + clamp(18px, 2.2vw, 34px) + 80px));
+  }
+  .project-footer:has(> .project-skip) {
+    padding-inline: calc(clamp(18px, 2.2vw, 34px) + 80px);
+  }
+  .project-footer__projects > a:last-child, .closing__projects > a:last-child,
+  .project-footer__grid > a:last-child, .project-skip-next {
+    text-align: right;
+    justify-self: end;
+  }
+}
+@media (max-width: 700px) {
+  .project-footer__projects, .closing__projects, .project-footer__grid,
+  .project-footer:has(> .project-skip) {
+    padding-bottom: calc(116px + env(safe-area-inset-bottom));
+  }
+}
