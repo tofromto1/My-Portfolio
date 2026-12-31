@@ -3,39 +3,20 @@ if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
 
-// 페이지 로딩 중 늦은 HOME 복귀 방지
-window.addEventListener('DOMContentLoaded', () => {
-  const target = sessionStorage.getItem('portfolioTarget');
+// Restore each browser history entry independently of the detail page's Works link.
+const returnToWorks = sessionStorage.getItem('portfolioTarget') === 'works';
+const historyReturn = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+const savedPosition = returnToWorks
+  ? JSON.parse(sessionStorage.getItem('portfolioWorksPosition') || 'null')
+  : historyReturn && history.state?.worksPosition;
 
-  if (target === 'works') {
-    const works = document.querySelector('#works');
-
-    if (works) {
-      works.scrollIntoView({
-        behavior: 'instant',
-        block: 'start'
-      });
-    }
-
-    sessionStorage.removeItem('portfolioTarget');
-    document.documentElement.classList.remove('jump-to-works');
-    return;
-  }
-
-  document.documentElement.classList.remove('jump-to-works');
-
-  if (location.hash) {
-    history.replaceState(null, '', location.pathname + location.search);
-  }
-
-  window.scrollTo({
-    top: 0,
-    left: 0,
-    behavior: 'instant'
-  });
-});
-
-
+if (returnToWorks) {
+  sessionStorage.removeItem('portfolioTarget');
+  sessionStorage.removeItem('portfolioWorksPosition');
+} else if (!savedPosition && !historyReturn) {
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
 
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -502,172 +483,36 @@ configureWorks();
 requestAnimationFrame(onScroll);
 
 
-// --------------------------------------------------
-// PROJECT MODAL
-// --------------------------------------------------
-
-const modal = $('#projectModal');
-const closeBtn = $('.modal-close');
-
-const modalVisual = $('#modalVisual');
-const viewProject = $('#viewProject');
-
-
-function openModal(card, index) {
-
-  $('#modalTitle').textContent =
-    card.dataset.title;
-
-  $('#modalCategory').textContent =
-    card.dataset.category;
-
-  $('#modalDesc').textContent =
-    card.dataset.desc;
-
-
-  const href =
-    card.dataset.href || '#';
-
-  const modalVideo =
-    $('#modalVideo');
-
-
-  modalVisual.href = href;
-  viewProject.href = href;
-
-
-  if (card.dataset.video) {
-
-    // 영상 작품
-    modalVisual.style.setProperty(
-      '--modal-art',
-      'none'
-    );
-
-    modalVisual.style.background =
-      '#000';
-
-    modalVideo.src =
-      card.dataset.video;
-
-    modalVideo.style.display =
-      'block';
-
-    modalVideo
-      .play()
-      .catch(() => {});
-
-  } else {
-
-    // 이미지 작품
-    modalVideo.pause();
-
-    modalVideo.removeAttribute(
-      'src'
-    );
-
-    modalVideo.load();
-
-    modalVideo.style.display =
-      'none';
-
-    modalVisual.style.setProperty(
-      '--modal-art',
-      card.dataset.art
-    );
-
-    modalVisual.style.background =
-      card.dataset.art;
-  }
-
-
-  modal.classList.add('open');
-
-  modal.setAttribute(
-    'aria-hidden',
-    'false'
-  );
-
-  document.body.style.overflow =
-    'hidden';
-
-  closeBtn.focus();
+// Real links preserve keyboard activation and opening a project in a new tab.
+function rememberWorks() {
+  const position = { offset: -works.getBoundingClientRect().top, width: innerWidth };
+  history.replaceState({ ...history.state, worksPosition: position }, '');
+  sessionStorage.setItem('portfolioWorksPosition', JSON.stringify(position));
 }
 
-
-function closeModal() {
-  modal.classList.remove('open');
-
-  modal.setAttribute(
-    'aria-hidden',
-    'true'
-  );
-
-  document.body.style.overflow = '';
-
-  $('#modalVideo').pause();
-}
-
-// Event delegation works for CMS-created cards as well as original fallback cards.
 track.addEventListener('click', event => {
-  const card = event.target.closest('.work-card');
-  if (card && track.contains(card)) openModal(card);
-});
-track.addEventListener('keydown', event => {
-  const card = event.target.closest('.work-card');
-  if (card && (event.key === 'Enter' || event.key === ' ')) {
-    event.preventDefault();
-    openModal(card);
-  }
+  if (event.target.closest('a.work-card') && !event.ctrlKey && !event.metaKey &&
+      !event.shiftKey && !event.altKey) rememberWorks();
 });
 
+function restoreWorks(position) {
+  const offset = position?.width === innerWidth ? position.offset : 0;
+  window.scrollTo({ top: sectionTop(works) + offset, behavior: 'instant' });
+  updateWorks();
+  onScroll();
+}
 
-closeBtn.addEventListener(
-  'click',
-  closeModal
-);
+if (returnToWorks || savedPosition) {
+  restoreWorks(savedPosition);
+  if (returnToWorks) rememberWorks();
+}
+document.documentElement.classList.remove('jump-to-works');
 
+window.addEventListener('pageshow', event => {
+  if (event.persisted && history.state?.worksPosition) restoreWorks(history.state.worksPosition);
+});
 
-modal.addEventListener(
-  'click',
-  e => {
-
-    if (e.target === modal) {
-      closeModal();
-    }
-  }
-);
-
-
-addEventListener(
-  'keydown',
-  e => {
-
-    if (e.key === 'Escape') {
-      closeModal();
-    }
-  }
-);
-
-
-modal.addEventListener(
-  'click',
-  e => {
-
-    const a =
-      e.target.closest('a');
-
-    if (
-      a &&
-      a.getAttribute('href') === '#'
-    ) {
-      e.preventDefault();
-    }
-  }
-);
-
-// Pages CMS writes individual JSON files; GitHub Actions publishes their aggregate.
-// Keep the original six HTML cards visible as a fallback if the aggregate cannot load.
+// Static links remain usable if the CMS request fails.
 function sitePath(path) {
   if (!path) return '';
   if (/^(https?:)?\/\//i.test(path)) return path;
@@ -677,17 +522,10 @@ function sitePath(path) {
 }
 
 function renderWorkCard(work, index) {
-  const card = document.createElement('article');
+  const card = document.createElement('a');
   card.className = 'work-card';
-  card.tabIndex = 0;
-  card.dataset.title = work.title;
-  card.dataset.category = work.category || '';
-  card.dataset.desc = work.description || '';
-  card.dataset.href = sitePath(work.detail_url) || '#';
-  const image = sitePath(work.image);
-  const art = 'url(' + JSON.stringify(image) + ') center / cover no-repeat';
-  card.dataset.art = art;
-  if (work.video) card.dataset.video = sitePath(work.video);
+  card.href = sitePath(work.detail_url);
+  const art = 'url(' + JSON.stringify(sitePath(work.image)) + ') center / cover no-repeat';
 
   const frame = document.createElement('div');
   frame.className = 'work-frame';
@@ -721,12 +559,12 @@ function renderWorkCard(work, index) {
 
 async function loadCmsWorks() {
   try {
-    const response = await fetch('./data/works.json', { cache: 'no-cache' });
+    const response = await fetch('./data/works.json?v=works-direct-1', { cache: 'no-cache' });
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const list = await response.json();
     if (!Array.isArray(list)) throw new Error('Invalid WORKS index');
     const visible = list
-      .filter(work => work.published === true && work.featured === true)
+      .filter(work => work.published === true && work.featured === true && work.detail_url)
       .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'ko'));
     track.replaceChildren(...visible.map(renderWorkCard));
     configureWorks();
