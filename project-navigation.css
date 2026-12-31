@@ -100,7 +100,7 @@ body > .works-return {
     padding-inline: max(0px, calc(50% - 50vw + clamp(18px, 2.2vw, 34px) + 80px));
   }
   .project-footer:has(> .project-skip) {
-    padding-inline: calc(clamp(18px, 2.2vw, 34px) + 80px);
+    padding-inline: calc(50% - 50vw + clamp(18px, 2.2vw, 34px) + 80px);
   }
   .project-footer__projects > a:last-child, .closing__projects > a:last-child,
   .project-footer__grid > a:last-child, .project-skip-next {
