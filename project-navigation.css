@@ -84,7 +84,6 @@ body > .works-return {
   .project-footer__projects, .closing__projects, .project-footer__grid,
   .project-footer:has(> .project-skip) {
     gap: 14px;
-    padding-bottom: 68px;
   }
   .project-footer__projects > a:last-child, .closing__projects > a:last-child,
   .project-footer__grid > a:last-child, .project-skip-next { text-align: right; justify-self: end; }
@@ -108,9 +107,42 @@ body > .works-return {
     justify-self: end;
   }
 }
+
+/* Measure the bottom gap once, from the last line of the project titles. */
+footer {
+  --project-bottom: 160px;
+  --project-title-gap: 20px;
+}
+footer .project-footer__inner, footer .closing__inner,
+footer.project-footer:has(> .project-skip),
+footer.project-footer:has(> .project-footer__grid) {
+  padding-bottom: var(--project-bottom);
+}
+footer .project-footer__projects, footer .closing__projects,
+footer .project-footer__grid, footer.project-footer:has(> .project-skip),
+footer.project-footer:has(> .project-footer__grid) {
+  align-items: end;
+}
+footer :is(.project-footer__project, .closing__project, .project-skip) {
+  display: grid;
+  gap: var(--project-title-gap);
+  transform: none;
+  min-width: 0;
+  word-break: keep-all;
+}
+footer :is(.project-footer__project, .closing__project, .project-skip) strong {
+  margin: 0;
+  line-height: 1.1;
+}
+@media (min-width: 701px) {
+  footer .project-footer__project strong br { display: none; }
+}
 @media (max-width: 700px) {
-  .project-footer__projects, .closing__projects, .project-footer__grid,
-  .project-footer:has(> .project-skip) {
-    padding-bottom: calc(116px + env(safe-area-inset-bottom));
+  footer {
+    --project-bottom: calc(128px + env(safe-area-inset-bottom));
+    --project-title-gap: 18px;
+  }
+  footer :is(.project-footer__project, .closing__project, .project-skip) strong {
+    font-size: clamp(18px, 5.5vw, 30px);
   }
 }
